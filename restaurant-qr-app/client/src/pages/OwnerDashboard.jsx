@@ -4717,15 +4717,15 @@ const exportStaffToCSV = exportStaffPayrollExcel;
  }
  .orders-monitor-grid {
  display: grid;
- grid-template-columns: repeat(2, 1fr);
- gap: 10px;
+ grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+ gap: 12px;
  }
  @media (min-width: 600px) {
  .orders-monitor-wrapper {
  padding: 25px;
  }
  .orders-monitor-grid {
- grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+ grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
  gap: 16px;
  }
  }
@@ -8925,19 +8925,24 @@ const exportStaffToCSV = exportStaffPayrollExcel;
       const orderItems = Array.isArray(order?.items) ? order.items : [];
       const totalAmt = typeof order?.totalAmount === 'number' ? order.totalAmount.toFixed(2) : (Number(order?.totalAmount) || 0).toFixed(2);
 
+      const isStaffDeleted = Boolean(order?.isDeleted || (order?.status === 'Cancelled' && order?.deletedBy));
+      const isCustomerCancelled = Boolean(!isStaffDeleted && order?.status === 'Cancelled');
+      const isCancelledOrDeleted = isStaffDeleted || isCustomerCancelled;
+
       return (
       <div key={order?._id || orderIndex} style={{
-        background: (order?.isDeleted || order?.status === 'Cancelled') ? 'rgba(231, 76, 60, 0.05)' : 'rgba(0, 0, 0,0.02)', 
-        border: (order?.isDeleted || order?.status === 'Cancelled') ? '1.5px solid rgba(231, 76, 60, 0.4)' : '1px solid var(--color-border)',
-        borderRadius: '12px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px'
+        background: isCancelledOrDeleted ? (isCustomerCancelled ? 'rgba(243, 156, 18, 0.06)' : 'rgba(231, 76, 60, 0.05)') : 'rgba(0, 0, 0,0.02)', 
+        border: isCancelledOrDeleted ? (isCustomerCancelled ? '1.5px solid rgba(230, 126, 34, 0.45)' : '1.5px solid rgba(231, 76, 60, 0.4)') : '1px solid var(--color-border)',
+        borderRadius: '12px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px',
+        minWidth: 0, maxWidth: '100%', boxSizing: 'border-box', overflow: 'hidden'
       }}>
         {/* Header: Order ID + Status */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', minWidth: 0, flex: '1 1 140px' }}>
             <span style={{ color: 'var(--color-text-primary)', fontWeight: 800, fontSize: '15px' }}>
               #{shortId}
             </span>
-            {(order?.isDeleted || order?.status === 'Cancelled') && (
+            {isStaffDeleted && (
               <span style={{
                 background: '#e74c3c',
                 color: '#ffffff',
@@ -8948,9 +8953,27 @@ const exportStaffToCSV = exportStaffPayrollExcel;
                 letterSpacing: '0.4px',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '3px'
+                gap: '3px',
+                maxWidth: '100%'
               }}>
                 ❌ DELETED BY STAFF {order?.deletedBy ? `(${order.deletedBy})` : ''}
+              </span>
+            )}
+            {isCustomerCancelled && (
+              <span style={{
+                background: '#e67e22',
+                color: '#ffffff',
+                padding: '3px 8px',
+                borderRadius: '6px',
+                fontSize: '11px',
+                fontWeight: 900,
+                letterSpacing: '0.4px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '3px',
+                maxWidth: '100%'
+              }}>
+                👤 CUSTOMER CANCELLED {order?.customerName ? `(${order.customerName})` : ''}
               </span>
             )}
             {(order?.orderSource === 'STAFF_CONSUMPTION' || order?.paymentStatus === 'Complimentary') && (
@@ -9019,11 +9042,12 @@ const exportStaffToCSV = exportStaffPayrollExcel;
             )}
           </div>
           <span style={{
-            color: (order?.isDeleted || order?.status === 'Cancelled') ? '#e74c3c' : order?.status === 'Placed' ? '#3498db' : order?.status === 'Preparing' ? '#ff9800' : order?.status === 'Ready' ? '#2ecc71' : order?.status === 'Delivered' ? '#9b59b6' : order?.status === 'Completed' ? '#27AE60' : '#7f8c8d',
-            background: (order?.isDeleted || order?.status === 'Cancelled') ? 'rgba(231,76,60,0.15)' : order?.status === 'Placed' ? 'rgba(52,152,219,0.1)' : order?.status === 'Preparing' ? 'rgba(255,152,0,0.1)' : order?.status === 'Ready' ? 'rgba(46,204,113,0.1)' : order?.status === 'Delivered' ? 'rgba(155,89,182,0.1)' : order?.status === 'Completed' ? 'rgba(39,174,96,0.1)' : 'rgba(127,140,141,0.1)',
-            padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 800
+            color: isStaffDeleted ? '#e74c3c' : isCustomerCancelled ? '#d35400' : order?.status === 'Placed' ? '#3498db' : order?.status === 'Preparing' ? '#ff9800' : order?.status === 'Ready' ? '#2ecc71' : order?.status === 'Delivered' ? '#9b59b6' : order?.status === 'Completed' ? '#27AE60' : '#7f8c8d',
+            background: isStaffDeleted ? 'rgba(231,76,60,0.15)' : isCustomerCancelled ? 'rgba(230,126,34,0.15)' : order?.status === 'Placed' ? 'rgba(52,152,219,0.1)' : order?.status === 'Preparing' ? 'rgba(255,152,0,0.1)' : order?.status === 'Ready' ? 'rgba(46,204,113,0.1)' : order?.status === 'Delivered' ? 'rgba(155,89,182,0.1)' : order?.status === 'Completed' ? 'rgba(39,174,96,0.1)' : 'rgba(127,140,141,0.1)',
+            padding: '4px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 800,
+            whiteSpace: 'nowrap', flexShrink: 0, marginLeft: 'auto'
           }}>
-            {order?.isDeleted || order?.status === 'Cancelled' ? 'Cancelled / Deleted' : (order?.status || 'Active')}
+            {isStaffDeleted ? 'Cancelled / Deleted' : isCustomerCancelled ? 'Customer Cancelled' : (order?.status || 'Active')}
           </span>
         </div>
 

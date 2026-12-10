@@ -193,6 +193,14 @@ const OrderSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  cancelledBy: {
+    type: String,
+    default: ''
+  },
+  cancelledAt: {
+    type: Date,
+    default: null
+  },
   inventoryDeducted: {
     type: Boolean,
     default: false

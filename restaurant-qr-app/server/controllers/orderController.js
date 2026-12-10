@@ -1064,6 +1064,8 @@ const cancelOrder = async (req, res, next) => {
     }
 
     order.status = 'Cancelled';
+    order.cancelledBy = req.user ? (req.user.name || req.user.username || 'Staff') : 'Customer';
+    order.cancelledAt = new Date();
     if (reason) {
       order.specialInstructions = order.specialInstructions
         ? `${order.specialInstructions} | Cancelled: ${reason}`
