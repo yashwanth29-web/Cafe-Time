@@ -103,6 +103,22 @@ body {
   overflow: hidden !important;
 }
 
+/* Standalone full-page admin/auth routes without SaaSLayout (e.g. OwnerSetup, Login) must allow normal document scrolling */
+.app-container.admin-scrollable {
+  padding-bottom: 40px !important;
+  min-height: 100vh !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.main-content.admin-scrollable-full {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
 
 .navbar {
   background-color: var(--bg-secondary);

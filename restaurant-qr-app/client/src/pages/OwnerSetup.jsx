@@ -504,15 +504,15 @@ const OwnerSetup = () => {
         }
         .step-node.active {
           background: #6F4E37;
-          border-color: var(--color-text-secondary);
-          color: var(--color-text-primary);
+          border-color: #E6D5C3;
+          color: #FFFFFF;
           box-shadow: 0 0 10px #6F4E37;
           transform: scale(1.1);
         }
         .step-node.completed {
           background: #27AE60;
           border-color: #2ECC71;
-          color: var(--color-text-primary);
+          color: #FFFFFF;
         }
         .step-label {
           position: absolute;
@@ -601,22 +601,22 @@ const OwnerSetup = () => {
         }
         .btn-primary {
           background: #6F4E37;
-          color: var(--color-text-primary);
+          color: #FFFFFF !important;
         }
         .btn-primary:hover {
           background: #8B6347;
         }
         .btn-secondary {
           background: transparent;
-          border: 1px solid #6F4E37;
-          color: var(--color-text-secondary);
+          border: 1px solid #8B6347;
+          color: #E6D5C3 !important;
         }
         .btn-secondary:hover {
-          background: rgba(111, 78, 55, 0.1);
+          background: rgba(111, 78, 55, 0.15);
         }
         .btn-success {
           background: #27AE60;
-          color: var(--color-text-primary);
+          color: #FFFFFF !important;
         }
         .btn-success:hover {
           background: #2ECC71;

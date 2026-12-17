@@ -217,13 +217,20 @@ function AppContent() {
     location.pathname === '/unauthorized' ||
     location.pathname === '/login';
 
+  // Standalone full-page routes (without SaaSLayout's inner scroll pane) need normal document scrolling
+  const isStandaloneAdminOrAuth =
+    location.pathname === '/owner-setup' ||
+    location.pathname === '/unauthorized' ||
+    location.pathname === '/login';
+  const usesSaaSShellLock = isAdminOrAuthRoute && !isStandaloneAdminOrAuth;
+
   return (
-    <div className={`app-container${isAdminOrAuthRoute ? ' admin-no-padding' : ''}`}>
+    <div className={`app-container${usesSaaSShellLock ? ' admin-no-padding' : isStandaloneAdminOrAuth ? ' admin-scrollable' : ''}`}>
       {!isAdminOrAuthRoute && (
         <Navbar tableNumber={tableNumber} cafeId={cafeId} cartItemCount={totalItemCount} />
       )}
       
-      <main className={`main-content${isAdminOrAuthRoute ? ' admin-full-width' : ''}`}>
+      <main className={`main-content${usesSaaSShellLock ? ' admin-full-width' : isStandaloneAdminOrAuth ? ' admin-scrollable-full' : ''}`}>
         <Suspense fallback={<div className="initial-splash"><div className="spinner" style={{ border: '2px solid #5C4331', borderTop: '2px solid #6F4E37', borderRadius: '50%', width: '30px', height: '30px', animation: 'spin 0.8s linear infinite' }}></div><div style={{ marginTop: '10px', color: '#A0826C' }}>Loading Cafe Portal...</div></div>}>
           <Routes>
             {/* Customer / Ordering Flow */}
