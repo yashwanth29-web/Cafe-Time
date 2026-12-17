@@ -3949,6 +3949,51 @@ const exportStaffToCSV = exportStaffPayrollExcel;
     }
   }, [activeBranch, activeBranchId, orders, monthlyRevenue, monthlyProfit, totalInventoryValue, inventoryLogs, inventoryList, topSelling, slowSelling, staff, statsData]);
 
+  // Download Menu Items (Item Name & Price only) as Excel (.xlsx)
+  const handleDownloadMenuExcel = useCallback(() => {
+    try {
+      const list = Array.isArray(menuItems) ? menuItems : [];
+      if (list.length === 0) {
+        alert('No menu items loaded yet to export.');
+        return;
+      }
+      const rows = [...list]
+        .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')))
+        .map((item) => ({
+          'Item Name': item.name || '',
+          'Price': Number(item.price || 0)
+        }));
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws['!cols'] = [{ wch: 45 }, { wch: 12 }];
+      XLSX.utils.book_append_sheet(wb, ws, 'Menu Items');
+
+      const cleanBranchName = (activeBranch?.branchName || 'Cafe').replace(/[^a-zA-Z0-9]/g, '_');
+      const filename = `Menu_Items_${cleanBranchName}.xlsx`;
+
+      try {
+        XLSX.writeFile(wb, filename);
+      } catch (writeErr) {
+        const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 500);
+      }
+    } catch (err) {
+      console.error('Error downloading menu Excel:', err);
+      alert('Failed to download Menu Excel. Please try again.');
+    }
+  }, [menuItems, activeBranch]);
+
  const getTopConsumedIngredients = () =>{
  const consumptionMap = {};
  inventoryLogs.
@@ -5419,6 +5464,9 @@ const exportStaffToCSV = exportStaffPayrollExcel;
 <p style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '3px' }}>Manage your customer ordering menu</p>
 </div>
 <div className="menu-header-actions">
+<button onClick={handleDownloadMenuExcel} title="Download Menu (Item Name & Price) in Excel" className="btn btn-secondary" style={{ width: 'auto', padding: '8px 14px', border: '1px solid #27AE60', color: '#27AE60', fontSize: '13px', fontWeight: 700 }}>
+📥 <span className="btn-label">Menu Excel</span>
+</button>
 <button onClick={() =>{setShowCategoryModal(true);fetchCategories(true);}} className="btn btn-secondary" style={{ width: 'auto', padding: '8px 14px', border: '1px solid var(--color-primary)', color: 'var(--color-primary)', fontSize: '13px' }}>
 📂 <span className="btn-label">Categories</span>
 </button>
