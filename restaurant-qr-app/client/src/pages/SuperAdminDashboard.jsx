@@ -318,9 +318,9 @@ const SuperAdminDashboard = () => {
     setErrorMsg('');
     setSuccessMsg('');
 
-    const { name, email, phone, cafeName, cafeId, city, state, branchCount, businessType } = formData;
-    if (!name || !email || !phone || !cafeName || !cafeId || !city || !state || !businessType) {
-      setErrorMsg('Please complete all form fields.');
+    const { name, username, cafeName, cafeId, city, state, businessType } = formData;
+    if (!name?.trim() || !username?.trim() || !cafeName?.trim() || !cafeId?.trim() || !city?.trim() || !state?.trim() || !businessType) {
+      setErrorMsg('Please complete all required form fields.');
       return;
     }
 
@@ -331,6 +331,8 @@ const SuperAdminDashboard = () => {
         setSuccessMsg(`Cafe "${cafeName}" and owner account registered successfully.`);
         setFormData({
           name: '',
+          username: '',
+          password: '',
           email: '',
           phone: '',
           cafeName: '',
