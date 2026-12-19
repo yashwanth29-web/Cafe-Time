@@ -297,8 +297,8 @@ const OwnerSetup = () => {
         closingTime,
         gstNumber,
         supportNumber: supportNumber || user?.phone || '',
-        gstRate,
-        serviceChargeRate,
+        gstRate: Number(gstRate) || 0,
+        serviceChargeRate: Number(serviceChargeRate) || 0,
         paymentConfig: {
           acceptCash: true,
           enableUpi: true,
@@ -1144,9 +1144,13 @@ const OwnerSetup = () => {
                 <label htmlFor="gst-rate">GST Rate (%)</label>
                 <input
                   type="number"
+                  min="0"
+                  step="any"
                   id="gst-rate"
                   value={gstRate}
-                  onChange={(e) => setGstRate(Number(e.target.value))}
+                  onChange={(e) => setGstRate(e.target.value)}
+                  onBlur={() => { if (gstRate === '') setGstRate(0); }}
+                  placeholder="0"
                   disabled={loading}
                 />
               </div>
@@ -1154,9 +1158,13 @@ const OwnerSetup = () => {
                 <label htmlFor="service-charge-rate">Service Charge (%)</label>
                 <input
                   type="number"
+                  min="0"
+                  step="any"
                   id="service-charge-rate"
                   value={serviceChargeRate}
-                  onChange={(e) => setServiceChargeRate(Number(e.target.value))}
+                  onChange={(e) => setServiceChargeRate(e.target.value)}
+                  onBlur={() => { if (serviceChargeRate === '') setServiceChargeRate(0); }}
+                  placeholder="0"
                   disabled={loading}
                 />
               </div>
@@ -1164,9 +1172,13 @@ const OwnerSetup = () => {
                 <label htmlFor="required-daily-hours">Required Shift Hours (Attendance)</label>
                 <input
                   type="number"
+                  min="1"
+                  step="any"
                   id="required-daily-hours"
                   value={requiredDailyHours}
-                  onChange={(e) => setRequiredDailyHours(Number(e.target.value))}
+                  onChange={(e) => setRequiredDailyHours(e.target.value)}
+                  onBlur={() => { if (requiredDailyHours === '') setRequiredDailyHours(8); }}
+                  placeholder="8"
                   disabled={loading}
                 />
               </div>
