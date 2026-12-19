@@ -413,16 +413,9 @@ const OwnerSetup = () => {
         return;
       }
     }
-    if (step === 4) {
-      if (!upiId) {
-        setErrorMsg('UPI ID is required to accept online payments.');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-    }
     setStep((prev) => prev + 1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [step, cafeName, address, supportNumber, branches, assetsGenerated, upiId, switchBranch, loadBranches, user]);
+  }, [step, cafeName, address, supportNumber, branches, assetsGenerated, switchBranch, loadBranches, user]);
 
   const stepTitles = [
     'Cafe Profile',
@@ -1142,56 +1135,8 @@ const OwnerSetup = () => {
               Step 4: Business Configuration
             </h2>
             <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '20px' }}>
-              Configure your payment preferences, taxes, and initial parameters.
+              Configure your taxes, shift hours, and salary settings.
             </p>
-
-            <h4 style={{ color: '#0F172A', margin: '20px 0 12px 0' }}>Payment Configuration (UPI Details)</h4>
-            <div className="form-grid" style={{ marginBottom: '25px' }}>
-              <div className="form-group col-span-2">
-                <label htmlFor="upi-id">UPI ID *</label>
-                <input
-                  type="text"
-                  id="upi-id"
-                  value={upiId}
-                  onChange={(e) => setUpiId(e.target.value)}
-                  placeholder="payee@upi"
-                  disabled={loading}
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="bank-holder-name">Account Holder Name</label>
-                <input
-                  type="text"
-                  id="bank-holder-name"
-                  value={bankHolderName}
-                  onChange={(e) => setBankHolderName(e.target.value)}
-                  placeholder="Sai Tea Point Pvt Ltd"
-                  disabled={loading}
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="account-number">Bank Account Number</label>
-                <input
-                  type="text"
-                  id="account-number"
-                  value={accountNumber}
-                  onChange={(e) => setAccountNumber(e.target.value)}
-                  placeholder="918822334455"
-                  disabled={loading}
-                />
-              </div>
-              <div className="form-group col-span-2">
-                <label htmlFor="ifsc-code">IFSC Code</label>
-                <input
-                  type="text"
-                  id="ifsc-code"
-                  value={ifscCode}
-                  onChange={(e) => setIfscCode(e.target.value)}
-                  placeholder="SBIN0001234"
-                  disabled={loading}
-                />
-              </div>
-            </div>
 
             <h4 style={{ color: '#0F172A', margin: '20px 0 12px 0' }}>Taxes & Settings</h4>
             <div className="form-grid">
