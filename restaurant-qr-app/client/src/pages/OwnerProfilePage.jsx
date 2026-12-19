@@ -879,7 +879,6 @@ const OwnerProfilePage = () => {
                   <span className="sec-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
                   <span className="sec-card-title">Branches ({branches.length})</span>
                 </div>
-                <span style={{ fontSize: '0.75rem', color: '#60a5fa', background: 'rgba(96,165,250,0.12)', padding: '3px 8px', borderRadius: '12px', fontWeight: 600 }}>🔒 Super Admin Managed</span>
               </div>
               {branches.length === 0 && <p style={{ color: '#A2B9AC', fontStyle: 'italic', fontSize: '.85rem', margin: '4px 0 10px' }}>No branches assigned yet.</p>}
               {branches.map((b) =>
@@ -894,9 +893,6 @@ const OwnerProfilePage = () => {
                   </div>
                 </div>
               )}
-              <div style={{ fontSize: '0.75rem', color: '#B4C4B9', marginTop: '12px', fontStyle: 'italic' }}>
-                Branch provisioning and modification is managed exclusively by the Platform Super Admin.
-              </div>
             </div>
           </div>
 

@@ -454,12 +454,12 @@ const OwnerSetup = () => {
           width: 100%;
         }
         .wizard-container {
-          background: rgba(43, 30, 24, 0.95);
-          border: 1px solid #6F4E37;
+          background: #FFFFFF;
+          border: 1px solid #E2E8F0;
           border-radius: 20px;
           padding: clamp(15px, 4vw, 35px);
-          box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-          color: var(--color-text-primary);
+          box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+          color: #0F172A;
           width: 100%;
         }
         .progress-bar-container {
@@ -475,7 +475,7 @@ const OwnerSetup = () => {
           left: 5%;
           right: 5%;
           height: 3px;
-          background: #3E2723;
+          background: #E2E8F0;
           z-index: 1;
         }
         .progress-bar-fill {
@@ -483,7 +483,7 @@ const OwnerSetup = () => {
           top: 15px;
           left: 5%;
           height: 3px;
-          background: #E6D5C3;
+          background: #2563EB;
           z-index: 1;
           transition: width 0.3s ease;
         }
@@ -491,27 +491,27 @@ const OwnerSetup = () => {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          background: #3E2723;
-          border: 2px solid #5C4331;
+          background: #F1F5F9;
+          border: 2px solid #CBD5E1;
           z-index: 2;
           display: flex;
           align-items: center;
           justify-content: center;
           font-weight: 700;
           font-size: 0.9rem;
-          color: #A0826C;
+          color: #64748B;
           transition: all 0.3s ease;
         }
         .step-node.active {
-          background: #6F4E37;
-          border-color: #E6D5C3;
+          background: #2563EB;
+          border-color: #93C5FD;
           color: #FFFFFF;
-          box-shadow: 0 0 10px #6F4E37;
+          box-shadow: 0 0 12px rgba(37, 99, 235, 0.35);
           transform: scale(1.1);
         }
         .step-node.completed {
-          background: #27AE60;
-          border-color: #2ECC71;
+          background: #10B981;
+          border-color: #34D399;
           color: #FFFFFF;
         }
         .step-label {
@@ -521,22 +521,23 @@ const OwnerSetup = () => {
           transform: translateX(-50%);
           font-size: 0.75rem;
           font-weight: 600;
-          color: #A0826C;
+          color: #64748B;
           text-align: center;
           width: 120px;
           white-space: normal;
           line-height: 1.2;
         }
         .step-label.active {
-          color: var(--color-text-secondary);
+          color: #1D4ED8;
+          font-weight: 700;
         }
         .mobile-step-indicator {
           display: none;
           text-align: center;
           margin: -15px 0 25px 0;
           font-size: 0.9rem;
-          color: var(--color-text-secondary);
-          font-weight: 600;
+          color: #1D4ED8;
+          font-weight: 700;
         }
         .form-grid {
           display: grid;
@@ -558,14 +559,14 @@ const OwnerSetup = () => {
         .form-group label {
           font-size: 0.8rem;
           font-weight: 700;
-          color: #D4C3B3;
+          color: #334155;
           text-transform: uppercase;
           letter-spacing: 0.5px;
         }
         .form-group input, .form-group textarea, .form-group select {
-          background: rgba(0, 0, 0, 0.45) !important;
-          border: 1.5px solid #8B6347 !important;
-          color: #FFFFFF !important;
+          background: #F8FAFC !important;
+          border: 1.5px solid #CBD5E1 !important;
+          color: #0F172A !important;
           padding: 13px 15px !important;
           border-radius: 10px !important;
           outline: none;
@@ -575,22 +576,23 @@ const OwnerSetup = () => {
           font-family: inherit;
         }
         .form-group input::placeholder, .form-group textarea::placeholder {
-          color: rgba(255, 255, 255, 0.45) !important;
+          color: #94A3B8 !important;
         }
         .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-          border-color: #E68A00 !important;
-          background: rgba(0, 0, 0, 0.65) !important;
-          box-shadow: 0 0 0 3px rgba(230, 138, 0, 0.25) !important;
+          border-color: #2563EB !important;
+          background: #FFFFFF !important;
+          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
         }
         .form-group input[type="file"] {
           padding: 8px;
-          background: rgba(0, 0, 0, 0.1);
-          border: 1px dashed #5C4331;
+          background: #F8FAFC;
+          border: 1.5px dashed #94A3B8;
+          color: #334155;
           cursor: pointer;
         }
         .wizard-button {
           padding: 12px 28px;
-          border-radius: 8px;
+          border-radius: 10px;
           font-weight: 700;
           cursor: pointer;
           border: none;
@@ -600,26 +602,30 @@ const OwnerSetup = () => {
           transform: scale(0.98);
         }
         .btn-primary {
-          background: #6F4E37;
+          background: #2563EB;
           color: #FFFFFF !important;
+          box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
         }
         .btn-primary:hover {
-          background: #8B6347;
+          background: #1D4ED8;
         }
         .btn-secondary {
-          background: transparent;
-          border: 1px solid #8B6347;
-          color: #E6D5C3 !important;
+          background: #F8FAFC;
+          border: 1px solid #CBD5E1;
+          color: #334155 !important;
         }
         .btn-secondary:hover {
-          background: rgba(111, 78, 55, 0.15);
+          background: #EFF6FF;
+          border-color: #93C5FD;
+          color: #1D4ED8 !important;
         }
         .btn-success {
-          background: #27AE60;
+          background: #10B981;
           color: #FFFFFF !important;
+          box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
         }
         .btn-success:hover {
-          background: #2ECC71;
+          background: #059669;
         }
         .logo-upload-container {
           display: flex;
@@ -632,11 +638,11 @@ const OwnerSetup = () => {
           width: 90px;
           height: 90px;
           border-radius: 50%;
-          border: 2px dashed #6F4E37;
+          border: 2px dashed #93C5FD;
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(0,0,0,0.3);
+          background: #F8FAFC;
           overflow: hidden;
           flex-shrink: 0;
         }
@@ -652,9 +658,9 @@ const OwnerSetup = () => {
         }
         .map-preview-container {
           height: 100px;
-          background: #1F2937;
-          border: 1px solid #4B5563;
-          border-radius: 8px;
+          background: #EEF2FF;
+          border: 1px solid #C7D2FE;
+          border-radius: 10px;
           margin-top: 10px;
           position: relative;
           overflow: hidden;
@@ -665,17 +671,17 @@ const OwnerSetup = () => {
           width: 100%;
         }
         .setup-card {
-          background: rgba(0,0,0,0.1);
+          background: #F8FAFC;
           padding: 20px;
           border-radius: 12px;
-          border: 1px solid #5C4331;
+          border: 1px solid #E2E8F0;
           margin-bottom: 25px;
           width: 100%;
         }
         .branch-item {
-          background: rgba(255,255,255,0.02);
-          border: 1px solid #5C4331;
-          border-radius: 8px;
+          background: #F8FAFC;
+          border: 1px solid #E2E8F0;
+          border-radius: 10px;
           padding: 15px;
           display: flex;
           justify-content: space-between;
@@ -690,8 +696,8 @@ const OwnerSetup = () => {
           word-break: break-word;
         }
         .generator-card {
-          background: rgba(0,0,0,0.15);
-          border: 1px dashed #6F4E37;
+          background: #F8FAFC;
+          border: 1.5px dashed #93C5FD;
           border-radius: 12px;
           padding: 30px;
           text-align: center;
@@ -702,19 +708,21 @@ const OwnerSetup = () => {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 12px;
-          background: rgba(0,0,0,0.15);
-          border: 1px solid #3E2723;
-          border-radius: 8px;
+          padding: 12px 14px;
+          background: #F8FAFC;
+          border: 1px solid #E2E8F0;
+          border-radius: 10px;
           margin-bottom: 8px;
           gap: 12px;
           width: 100%;
+          color: #0F172A;
         }
         .init-row span:first-child {
           text-align: left;
           word-break: break-word;
           min-width: 0;
           flex: 1;
+          font-weight: 500;
         }
         .init-row span:last-child, .init-row .spinner {
           flex-shrink: 0;
@@ -727,8 +735,8 @@ const OwnerSetup = () => {
           width: 100%;
         }
         .spinner {
-          border: 2px solid #5C4331;
-          border-top: 2px solid var(--color-text-secondary);
+          border: 2px solid #CBD5E1;
+          border-top: 2px solid #2563EB;
           border-radius: 50%;
           width: 18px;
           height: 18px;
@@ -806,10 +814,10 @@ const OwnerSetup = () => {
 
       {/* Header */}
       <div className="wizard-header" style={{ textAlign: 'center', marginBottom: '30px' }}>
-        <h1 className="wizard-title" style={{ color: '#5C4331', margin: 0, fontWeight: 800 }}>
+        <h1 className="wizard-title" style={{ color: '#0F172A', margin: 0, fontWeight: 800 }}>
           Welcome to {cafeName || 'Our Cafe'}
         </h1>
-        <p className="wizard-subtitle" style={{ color: '#A0826C', marginTop: '5px', fontWeight: 500 }}>
+        <p className="wizard-subtitle" style={{ color: '#64748B', marginTop: '5px', fontWeight: 500 }}>
           Complete the 5-step operational wizard to launch your portal dashboard
         </p>
       </div>
@@ -874,7 +882,7 @@ const OwnerSetup = () => {
         {/* STEP 1: Cafe Profile */}
         {step === 1 && (
           <div className="fade-in">
-            <h2 style={{ color: 'var(--color-text-secondary)', margin: '0 0 25px 0', borderBottom: '1px solid #5C4331', paddingBottom: '10px' }}>
+            <h2 style={{ color: '#0F172A', margin: '0 0 25px 0', borderBottom: '1px solid #E2E8F0', paddingBottom: '10px' }}>
               Step 1: Setup Cafe Profile
             </h2>
             
@@ -892,7 +900,7 @@ const OwnerSetup = () => {
                   onChange={handleLogoUpload}
                   disabled={loading}
                 />
-                <span style={{ fontSize: '0.75rem', color: '#A0826C' }}>Recommended: Square format image, Max 2MB.</span>
+                <span style={{ fontSize: '0.75rem', color: '#64748B' }}>Recommended: Square format image, Max 2MB.</span>
               </div>
             </div>
 
@@ -1015,18 +1023,18 @@ const OwnerSetup = () => {
                 </div>
                 {/* Simulated map widget */}
                 <div className="map-preview-container">
-                  <div className="map-preview-label" style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(0,0,0,0.7)', padding: '2px 8px', borderRadius: '4px', fontSize: '0.7rem', zIndex: 3 }}>
+                  <div className="map-preview-label" style={{ position: 'absolute', top: '10px', left: '10px', background: '#2563EB', color: '#FFFFFF', padding: '2px 8px', borderRadius: '4px', fontSize: '0.7rem', zIndex: 3, fontWeight: 600 }}>
                     Map Preview
                   </div>
-                  <div className="map-coordinates-text" style={{ color: 'var(--color-text-secondary)', fontWeight: 600, fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'center', padding: '0 5px', zIndex: 3 }}>
+                  <div className="map-coordinates-text" style={{ color: '#1E293B', fontWeight: 600, fontSize: '0.85rem', wordBreak: 'break-all', textAlign: 'center', padding: '0 5px', zIndex: 3 }}>
                     📍 Coordinates: {mapsLocation}
                   </div>
                   <div style={{
                     width: '30px',
                     height: '30px',
                     borderRadius: '50%',
-                    background: 'rgba(111, 78, 55, 0.2)',
-                    border: '2px solid #6F4E37',
+                    background: 'rgba(37, 99, 235, 0.2)',
+                    border: '2px solid #2563EB',
                     position: 'absolute',
                     animation: 'ping 2s infinite',
                     zIndex: 1
@@ -1040,34 +1048,28 @@ const OwnerSetup = () => {
         {/* STEP 2: Branch Setup */}
         {step === 2 && (
           <div className="fade-in">
-            <h2 style={{ color: 'var(--color-text-secondary)', margin: '0 0 25px 0', borderBottom: '1px solid #5C4331', paddingBottom: '10px' }}>
+            <h2 style={{ color: '#0F172A', margin: '0 0 25px 0', borderBottom: '1px solid #E2E8F0', paddingBottom: '10px' }}>
               Step 2: Branch Information
             </h2>
-            <p style={{ color: '#A0826C', fontSize: '0.9rem', marginBottom: '20px' }}>
-              Branch locations are configured and managed by the Platform Super Admin.
+            <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '20px' }}>
+              Review your registered cafe branch details below before continuing.
             </p>
 
-            <div className="setup-card" style={{ marginBottom: '20px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <h4 style={{ margin: 0, color: 'var(--color-text-secondary)' }}>Assigned Branch Configuration</h4>
-                <span style={{ fontSize: '0.75rem', color: '#60a5fa', background: 'rgba(96,165,250,0.12)', padding: '3px 8px', borderRadius: '12px', fontWeight: 600 }}>🔒 Super Admin Managed</span>
-              </div>
-              <p style={{ color: '#D4C3B3', fontSize: '0.85rem', margin: 0 }}>
-                Your cafe branch was provisioned by the Super Admin. Adding sub-branches is restricted to Super Admin.
-              </p>
-            </div>
-
-            <h4 style={{ margin: '0 0 10px 0', color: 'var(--color-text-secondary)' }}>Registered Branches ({branches.length})</h4>
+            <h4 style={{ margin: '0 0 12px 0', color: '#0F172A' }}>Registered Branches ({branches.length})</h4>
             {branches.length === 0 ? (
-              <p style={{ color: '#A0826C', fontStyle: 'italic', fontSize: '0.85rem' }}>No branches assigned yet. Please contact Super Admin.</p>
+              <div className="setup-card" style={{ marginBottom: '10px' }}>
+                <p style={{ color: '#475569', fontSize: '0.9rem', margin: 0 }}>
+                  Your primary branch will be initialized automatically when you click Continue.
+                </p>
+              </div>
             ) : (
               <div>
                 {branches.map((b) => (
                   <div className="branch-item" key={b._id}>
                     <div className="branch-info">
-                      <strong style={{ color: 'var(--color-text-secondary)' }}>{b.branchName}</strong>
-                      <span style={{ fontSize: '0.8rem', color: '#A0826C', marginLeft: '10px' }}>({b.branchId})</span>
-                      <div style={{ fontSize: '0.8rem', color: '#D4C3B3', marginTop: '4px' }}>
+                      <strong style={{ color: '#0F172A' }}>{b.branchName}</strong>
+                      <span style={{ fontSize: '0.8rem', color: '#64748B', marginLeft: '10px' }}>({b.branchId})</span>
+                      <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '4px' }}>
                         📍 {b.address} {b.manager && `| Manager: ${b.manager}`}
                       </div>
                     </div>
@@ -1081,10 +1083,10 @@ const OwnerSetup = () => {
         {/* STEP 3: Menu & Inventory */}
         {step === 3 && (
           <div className="fade-in">
-            <h2 style={{ color: 'var(--color-text-secondary)', margin: '0 0 25px 0', borderBottom: '1px solid #5C4331', paddingBottom: '10px' }}>
+            <h2 style={{ color: '#0F172A', margin: '0 0 25px 0', borderBottom: '1px solid #E2E8F0', paddingBottom: '10px' }}>
               Step 3: Menu & Inventory Initialization
             </h2>
-            <p style={{ color: '#A0826C', fontSize: '0.9rem', marginBottom: '25px', lineHeight: '1.5' }}>
+            <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '25px', lineHeight: '1.5' }}>
               Generate independent menu items, recipes, ingredients, and inventory levels strictly for this cafe. No existing cafe data will be shared.
             </p>
 
@@ -1092,8 +1094,8 @@ const OwnerSetup = () => {
               {!assetsGenerated ? (
                 <div>
                   <div style={{ fontSize: '2.5rem', marginBottom: '15px' }}>🍽️</div>
-                  <h4 style={{ margin: '0 0 10px 0', color: 'var(--color-text-secondary)' }}>Dynamic Menu & Asset Generator</h4>
-                  <p style={{ fontSize: '0.85rem', color: '#A0826C', maxWidth: '400px', margin: '0 auto 20px auto' }}>
+                  <h4 style={{ margin: '0 0 10px 0', color: '#0F172A' }}>Dynamic Menu & Asset Generator</h4>
+                  <p style={{ fontSize: '0.85rem', color: '#64748B', maxWidth: '400px', margin: '0 auto 20px auto' }}>
                     Click below to generate your cafe's isolated menu registry, recipe sheets, and raw ingredient list.
                   </p>
                   <button
@@ -1112,19 +1114,19 @@ const OwnerSetup = () => {
                     width: '60px',
                     height: '60px',
                     borderRadius: '50%',
-                    background: '#27AE60',
-                    color: 'var(--color-text-primary)',
+                    background: '#10B981',
+                    color: '#FFFFFF',
                     fontSize: '2rem',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     margin: '0 auto 15px auto',
-                    boxShadow: '0 0 10px rgba(39, 174, 96, 0.4)'
+                    boxShadow: '0 0 12px rgba(16, 185, 129, 0.35)'
                   }}>
                     ✓
                   </div>
-                  <h4 style={{ margin: '0 0 10px 0', color: '#2ECC71' }}>Assets Generated Successfully!</h4>
-                  <p style={{ fontSize: '0.85rem', color: '#A0826C', maxWidth: '450px', margin: '0 auto' }}>
+                  <h4 style={{ margin: '0 0 10px 0', color: '#059669' }}>Assets Generated Successfully!</h4>
+                  <p style={{ fontSize: '0.85rem', color: '#64748B', maxWidth: '450px', margin: '0 auto' }}>
                     Your cafe's independent menu selection, recipe sheets, ingredient stocks, and inventory logs have been created and isolated.
                   </p>
                 </div>
@@ -1136,14 +1138,14 @@ const OwnerSetup = () => {
         {/* STEP 4: Business Configuration */}
         {step === 4 && (
           <div className="fade-in">
-            <h2 style={{ color: 'var(--color-text-secondary)', margin: '0 0 25px 0', borderBottom: '1px solid #5C4331', paddingBottom: '10px' }}>
+            <h2 style={{ color: '#0F172A', margin: '0 0 25px 0', borderBottom: '1px solid #E2E8F0', paddingBottom: '10px' }}>
               Step 4: Business Configuration
             </h2>
-            <p style={{ color: '#A0826C', fontSize: '0.9rem', marginBottom: '20px' }}>
+            <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '20px' }}>
               Configure your payment preferences, taxes, and initial parameters.
             </p>
 
-            <h4 style={{ color: 'var(--color-text-secondary)', margin: '20px 0 12px 0' }}>Payment Configuration (UPI Details)</h4>
+            <h4 style={{ color: '#0F172A', margin: '20px 0 12px 0' }}>Payment Configuration (UPI Details)</h4>
             <div className="form-grid" style={{ marginBottom: '25px' }}>
               <div className="form-group col-span-2">
                 <label htmlFor="upi-id">UPI ID *</label>
@@ -1191,7 +1193,7 @@ const OwnerSetup = () => {
               </div>
             </div>
 
-            <h4 style={{ color: 'var(--color-text-secondary)', margin: '20px 0 12px 0' }}>Taxes & Settings</h4>
+            <h4 style={{ color: '#0F172A', margin: '20px 0 12px 0' }}>Taxes & Settings</h4>
             <div className="form-grid">
               <div className="form-group">
                 <label htmlFor="gst-rate">GST Rate (%)</label>
@@ -1244,10 +1246,10 @@ const OwnerSetup = () => {
         {/* STEP 5: Launch Portal */}
         {step === 5 && (
           <div className="fade-in">
-            <h2 style={{ color: 'var(--color-text-secondary)', margin: '0 0 25px 0', borderBottom: '1px solid #5C4331', paddingBottom: '10px' }}>
+            <h2 style={{ color: '#0F172A', margin: '0 0 25px 0', borderBottom: '1px solid #E2E8F0', paddingBottom: '10px' }}>
               Step 5: Launch Operations Portal
             </h2>
-            <p style={{ color: '#A0826C', fontSize: '0.9rem', marginBottom: '25px' }}>
+            <p style={{ color: '#64748B', fontSize: '0.9rem', marginBottom: '25px' }}>
               Initialising modules, setting up live heartbeats, QR tables, and checking security feature flags.
             </p>
 
@@ -1291,8 +1293,8 @@ const OwnerSetup = () => {
 
             {launchReady && (
               <div style={{ textAlign: 'center', marginTop: '20px' }}>
-                <h4 style={{ color: '#2ECC71', marginBottom: '10px' }}>Initialization Complete!</h4>
-                <p style={{ color: '#A0826C', fontSize: '0.85rem', marginBottom: '25px' }}>
+                <h4 style={{ color: '#059669', marginBottom: '10px' }}>Initialization Complete!</h4>
+                <p style={{ color: '#64748B', fontSize: '0.85rem', marginBottom: '25px' }}>
                   All systems are green. Click launch below to open your Owner Dashboard.
                 </p>
                 <button
@@ -1312,9 +1314,9 @@ const OwnerSetup = () => {
         {/* Bottom Error Message Display */}
         {errorMsg && (
           <div style={{
-            background: 'rgba(236, 91, 91, 0.15)',
-            border: '1px solid #EC5B5B',
-            color: '#FF8A8A',
+            background: '#FEF2F2',
+            border: '1px solid #FCA5A5',
+            color: '#DC2626',
             padding: '12px 16px',
             borderRadius: '8px',
             marginTop: '20px',
@@ -1330,7 +1332,7 @@ const OwnerSetup = () => {
           display: 'flex',
           justifyContent: 'space-between',
           marginTop: '25px',
-          borderTop: '1px solid #5C4331',
+          borderTop: '1px solid #E2E8F0',
           paddingTop: '25px'
         }}>
           {step > 1 && step < 5 ? (
